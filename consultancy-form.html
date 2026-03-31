@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Consultation Details — Shubhmay | AstroGuru Ashutosh</title>
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <link rel="icon" href="/favicon/favicon-16x16.png" type="image/png" sizes="16x16" />
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" sizes="180x180" />
+  <link rel="manifest" href="/favicon/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700&family=Cinzel:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MGBML6GZ');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <style>
+    :root {
+      --cream: #FAF6EE;
+      --ivory: #F2E8D0;
+      --gold: #B8922A;
+      --gold-pale: #EDD98A;
+      --deep: #130307;
+      --red: #8B1014;
+      --red-btn: #C0191F;
+      --red-dark: #7A0C10;
+      --charcoal: #2E1A10;
+      --body: #3D2818;
+      --muted: #7A6040;
+      --bdr: rgba(184,146,42,.22);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--cream); color: var(--body); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+    .nav {
+      background: var(--red); height: 64px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; box-shadow: 0 2px 16px rgba(0,0,0,.2);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .nav-brand-name { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; }
+    .sec { padding: 48px 24px 80px; max-width: 620px; margin: 0 auto; }
+    .sec-title {
+      font-family: 'Cinzel', serif; font-size: clamp(24px, 3vw, 32px); font-weight: 700;
+      color: var(--deep); margin-bottom: 8px; letter-spacing: .04em;
+    }
+    .sec-sub { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--muted); margin-bottom: 32px; line-height: 1.5; }
+    .form-group { margin-bottom: 22px; }
+    .form-group label {
+      display: block; font-size: 13px; font-weight: 600; color: var(--charcoal);
+      margin-bottom: 8px; letter-spacing: .04em;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 14px 16px; font-size: 16px; font-family: 'DM Sans', sans-serif;
+      border: 1px solid var(--bdr); border-radius: 8px; background: #fff;
+      color: var(--charcoal); transition: border-color .2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,146,42,.15);
+    }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media(max-width:520px) { .form-row { grid-template-columns: 1fr; } }
+    .btn-submit {
+      width: 100%; padding: 18px; font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase; background: linear-gradient(150deg, var(--red-btn), var(--red-dark));
+      color: #fff; border: none; border-radius: 8px; cursor: pointer;
+      box-shadow: 0 6px 22px rgba(139,16,20,.3); transition: transform .2s, box-shadow .2s;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(139,16,20,.4); }
+    .btn-submit:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+    .msg { padding: 20px; border-radius: 10px; margin-bottom: 24px; font-size: 15px; line-height: 1.6; display: none; }
+    .msg.show { display: block; }
+    .msg.err { background: rgba(139,16,20,.1); border: 1px solid rgba(139,16,20,.25); color: var(--red); }
+    .msg.ok {
+      background: rgba(58,138,58,.1); border: 1px solid rgba(58,138,58,.3);
+      color: #2d6a2d;
+    }
+    .success-box {
+      background: #fff; border: 1px solid var(--bdr); border-radius: 14px;
+      padding: 40px 32px; text-align: center; margin-top: 24px;
+    }
+    .success-box h2 { font-family: 'Cinzel', serif; font-size: 22px; color: var(--deep); margin-bottom: 12px; }
+    .success-box p { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--muted); line-height: 1.6; }
+    .success-box .wa-note {
+      margin-top: 20px; padding: 16px; background: rgba(184,146,42,.08);
+      border-radius: 8px; font-size: 15px; color: var(--charcoal);
+    }
+    .form-wrap { display: block; }
+    .form-wrap.hide { display: none; }
+    .success-wrap { display: none; }
+    .success-wrap.show { display: block; }
+    .wa-opt-in-wrap { margin-top: 6px; }
+    .wa-opt-in-label {
+      display: grid; grid-template-columns: 18px minmax(0, 1fr); align-items: center; column-gap: 7px;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+      color: var(--muted); font-weight: 400; opacity: 0.78;
+    }
+    .wa-opt-in-label input[type="checkbox"] {
+      width: 18px; height: 18px; min-width: 18px; min-height: 18px;
+      margin: 0; align-self: center; justify-self: start; accent-color: var(--gold); cursor: pointer;
+    }
+    .wa-opt-in-text { font-size: 11px !important; line-height: 1.1; white-space: nowrap; transform: translateY(-4px) !important; }
+  </style>
+</head>
+<body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+  <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MGBML6GZ"
+          height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="nav">
+  <a href="consultancyy.html" class="nav-brand">
+    <span>🕉️</span>
+    <span class="nav-brand-name">Shubhmay</span>
+  </a>
+</nav>
+
+<section class="sec">
+  <div class="form-wrap" id="formWrap">
+    <h1 class="sec-title">Apni Consultation Ke Liye Details Bharein</h1>
+    <p class="sec-sub">Ye details sirf aapki session schedule karne aur kundli analysis ke liye use hongi. Aapka slot confirm hone ke baad aapko <strong>WhatsApp</strong> par bhej diya jayega.</p>
+
+    <div class="msg err" id="errMsg"></div>
+
+    <form id="consultancyForm">
+      <div class="form-group">
+        <label for="name">Name (optional)</label>
+        <input type="text" id="name" name="name" placeholder="Aapka naam" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required placeholder="email@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone / WhatsApp number *</label>
+          <input type="tel" id="phone" name="phone" required placeholder="10-digit mobile" />
+          <div class="wa-opt-in-wrap">
+            <label class="wa-opt-in-label" for="waConsentConsultancy">
+              <input type="checkbox" id="waConsentConsultancy" name="wa_consent" />
+              <span class="wa-opt-in-text">I agree to whatsapp updates</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dob">Date of birth *</label>
+          <input type="date" id="dob" name="dob" required />
+        </div>
+        <div class="form-group">
+          <label for="tob">Time of birth *</label>
+          <input type="time" id="tob" name="tob" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="place">Place of birth (city, state/country) *</label>
+        <input type="text" id="place" name="place" required placeholder="e.g. Mumbai, Maharashtra" />
+      </div>
+      <div class="form-group">
+        <label for="problem">Aap kya problem / sawal le ke aa rahe hain? (thoda batayein) *</label>
+        <textarea id="problem" name="problem" required placeholder="e.g. Career confusion, shaadi ka sahi time, health ya finance related doubt..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit" id="btnSubmit">Submit Details</button>
+    </form>
+  </div>
+
+  <div class="success-wrap" id="successWrap">
+    <div class="success-box">
+      <h2>✓ Details Submit Ho Gayi</h2>
+      <p>Aapki details save ho chuki hain. Hamara team jald hi aapko contact karega.</p>
+      <div class="wa-note">
+        <strong>Consultancy ka time slot (session timing)</strong> aapko <strong>WhatsApp</strong> par bhej diya jayega — jis number se aapne form bhara hai, usi par. Please WhatsApp notifications on rakhein taaki slot miss na ho.
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var SUPABASE_URL = 'https://yhxbwlhfjznajnnlduwt.supabase.co';
+  var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InloeGJ3bGhmanpuYWpubmxkdXd0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE3MDc0NjYsImV4cCI6MjA4NzI4MzQ2Nn0.IVZ9AjLF5FgMG4_W1vhGNUX-JSpblj2nhtgkkJn7-MY';
+  var supabase = null;
+  try {
+    if (window.supabase) supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+  } catch (e) {}
+
+  var form = document.getElementById('consultancyForm');
+  var formWrap = document.getElementById('formWrap');
+  var successWrap = document.getElementById('successWrap');
+  var errMsg = document.getElementById('errMsg');
+  var btnSubmit = document.getElementById('btnSubmit');
+
+  function showErr(msg) {
+    errMsg.textContent = msg || 'Something went wrong. Please try again.';
+    errMsg.classList.add('show');
+  }
+  function hideErr() {
+    errMsg.classList.remove('show');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    hideErr();
+    if (!supabase) {
+      showErr('Service temporarily unavailable. Please try again later.');
+      return;
+    }
+
+    var name = (document.getElementById('name').value || '').trim();
+    var email = (document.getElementById('email').value || '').trim();
+    var phone = (document.getElementById('phone').value || '').trim().replace(/\s/g, '');
+    var dob = document.getElementById('dob').value;
+    var tob = document.getElementById('tob').value;
+    var place = (document.getElementById('place').value || '').trim();
+    var problem = (document.getElementById('problem').value || '').trim();
+
+    if (!email || !phone || !dob || !tob || !place || !problem) {
+      showErr('Please fill all required fields.');
+      return;
+    }
+    var waConsent = document.getElementById('waConsentConsultancy');
+    if (!waConsent || !waConsent.checked) {
+      showErr('Please tick the box to agree to WhatsApp updates and continue.');
+      if (waConsent) waConsent.focus();
+      return;
+    }
+    btnSubmit.disabled = true;
+    btnSubmit.textContent = 'Submitting…';
+
+    supabase
+      .from('consultancy_bookings')
+      .insert([{
+        name: name || null,
+        email: email,
+        phone: phone,
+        date_of_birth: dob,
+        time_of_birth: tob,
+        place_of_birth: place,
+        problem_description: problem,
+        status: 'pending'
+      }])
+      .then(function (res) {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Submit Details';
+        if (res.error) {
+          showErr(res.error.message || 'Could not save. Please try again.');
+          return;
+        }
+        formWrap.classList.add('hide');
+        successWrap.classList.add('show');
+      })
+      .catch(function (err) {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = 'Submit Details';
+        showErr(err.message || 'Network error. Please try again.');
+      });
+  });
+})();
+</script>
+
+</body>
+</html>

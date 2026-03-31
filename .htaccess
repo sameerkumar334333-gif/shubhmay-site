@@ -1,0 +1,34 @@
+# Hostinger / Apache – clean URLs and security headers
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Canonical: /freevedictools (avoid duplicate /freevedictools.html in search)
+  RewriteRule ^freevedictools\.html$ /freevedictools [R=301,L]
+
+  # Default /favicon.ico → favicon package (single source of truth in /favicon/)
+  RewriteRule ^favicon\.ico$ favicon/favicon.ico [L]
+
+  # Admin
+  RewriteRule ^admin/?$ admin.html [L]
+  # Kundli preview funnel
+  RewriteRule ^kundli-preview/?$ kundli-preview.html [L]
+  # LP variant (ads) — single preview file at site root
+  RewriteRule ^lps/kundli-preview/?$ kundli-preview.html [L]
+  # Metal finder
+  RewriteRule ^metal/?$ free-metal-finder-tool.html [L]
+  RewriteRule ^free-metal-finder-tool/?$ free-metal-finder-tool.html [L]
+  # Free tools hub (clean URL)
+  RewriteRule ^freevedictools/?$ freevedictools.html [L]
+</IfModule>
+
+# Security headers (if mod_headers is enabled)
+<IfModule mod_headers.c>
+  Header set X-Frame-Options "DENY"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "no-referrer-when-downgrade"
+</IfModule>
+
+# Default document
+DirectoryIndex index.html

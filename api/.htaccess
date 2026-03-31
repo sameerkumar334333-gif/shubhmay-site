@@ -1,0 +1,7 @@
+# Block direct HTTP access to config (PHP includes still work)
+<Files "interakt-config.php">
+    Require all denied
+</Files>
+<Files "supabase-server.local.php">
+    Require all denied
+</Files>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — ShubhMay</title>
+  <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">✦</span>
+        <div>
+          <div class="brand-name">ShubhMay</div>
+          <div class="brand-sub">Commerce admin</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a class="nav-item active" href="#" data-panel="dashboard">Dashboard</a>
+        <a class="nav-item" href="#" data-panel="orders">Orders</a>
+        <a class="nav-item" href="#" data-panel="customers">Customers</a>
+        <a class="nav-item" href="#" data-panel="leads">Leads</a>
+        <a class="nav-item" href="#" data-panel="abandoned">Abandoned checkouts</a>
+        <a class="nav-item" href="#" data-panel="settings">Settings</a>
+      </nav>
+      <div class="sidebar-foot">
+        <a class="link-out" href="/" target="_blank" rel="noopener">View site ↗</a>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+        <div class="topbar-actions">
+          <span class="pill pill--admin" id="adminConnPill" aria-live="polite">Admin: …</span>
+          <span class="pill" id="envPill">Loading…</span>
+        </div>
+      </header>
+
+      <section class="panel" id="panel-dashboard" data-panel>
+        <div class="grid-cards">
+          <div class="card">
+            <div class="card-label">Server</div>
+            <div class="card-value" id="healthOk">—</div>
+            <p class="card-hint" id="healthMode">Connect to /api/health</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Supabase</div>
+            <div class="card-value" id="sbUrl">—</div>
+            <p class="card-hint">Service role required for writes</p>
+          </div>
+          <div class="card">
+            <div class="card-label">DB schema</div>
+            <div class="card-value" id="schemaState">—</div>
+            <p class="card-hint"><code>SUPABASE_SCHEMA</code> (default v2)</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Orders DB</div>
+            <div class="card-value" id="ordersDbState">—</div>
+            <p class="card-hint">Persisted orders + customers</p>
+          </div>
+          <div class="card">
+            <div class="card-label">Admin API</div>
+            <div class="card-value" id="adminApiState">—</div>
+            <p class="card-hint"><code>ADMIN_SECRET</code></p>
+          </div>
+        </div>
+        <div class="card wide dash-summary" id="dashSummary" hidden>
+          <div class="filter-card filter-card--dash">
+            <div class="filter-card-head">
+              <span class="filter-card-title">Date range</span>
+              <div class="filter-chips" role="group" aria-label="Quick ranges (IST)">
+                <button type="button" class="filter-chip" data-dash-preset="today">Today</button>
+                <button type="button" class="filter-chip" data-dash-preset="yesterday">Yesterday</button>
+                <button type="button" class="filter-chip" data-dash-preset="last3">Last 3 days</button>
+                <button type="button" class="filter-chip" data-dash-preset="last7">Last 7 days</button>
+                <button type="button" class="filter-chip" data-dash-preset="last30">Last 30 days</button>
+              </div>
+            </div>
+            <div class="filter-card-row">
+              <label class="filter-inline-label"><span>From</span>
+                <input type="datetime-local" class="orders-input" id="dashDateFrom" title="Period start" />
+              </label>
+              <label class="filter-inline-label"><span>To</span>
+                <input type="datetime-local" class="orders-input" id="dashDateTo" title="Period end" />
+              </label>
+              <button type="button" class="btn btn--small" id="dashAnalyticsApply">Apply range</button>
+              <button type="button" class="btn btn--small btn--ghost" id="dashSaveSnapshot">Save snapshot</button>
+            </div>
+            <p class="filter-card-hint" id="dashRangeHint"></p>
+          </div>
+          <div class="card-label">Analytics &amp; traffic</div>
+          <p class="card-hint" id="analyticsHint">Connect to load revenue, leads, and conversion.</p>
+          <div class="analytics-grid" id="analyticsGrid"></div>
+        </div>
+        <div class="card wide dash-snapshots" id="dashSnapshotsCard" hidden>
+          <div class="card-label">Saved snapshots (Supabase)</div>
+          <p class="card-hint">Stored metrics for historical comparison and conversion tracking.</p>
+          <ul class="snapshots-list" id="dashSnapshotsList"></ul>
+        </div>
+        <div class="card wide dash-summary" id="dashApiSummary" hidden>
+          <div class="card-label">API snapshot</div>
+          <div class="dash-summary-grid" id="dashSummaryGrid"></div>
+        </div>
+        <div class="card wide">
+          <div class="card-label">Database</div>
+          <p class="card-hint">Migrations live under <code>v2/supabase/migrations</code>. Use <code>npx supabase db push</code> for remote.</p>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="panel-orders" data-panel>
+        <p class="panel-intro">Paid Razorpay orders — filter, paginate (10 per page), set delivery status, expand for full log including pre-purchase lead activity.</p>
+        <div class="filter-card">
+          <div class="filter-card-head">
+            <span class="filter-card-title">Paid date (quick)</span>
+            <div class="filter-chips" role="group" aria-label="Paid date shortcuts">
+              <button type="button" class="filter-chip" data-date-panel="orders" data-date-preset="today">Today</button>
+              <button type="button" class="filter-chip" data-date-panel="orders" data-date-preset="yesterday">Yesterday</button>
+              <button type="button" class="filter-chip" data-date-panel="orders" data-date-preset="last3">Last 3d</button>
+              <button type="button" class="filter-chip" data-date-panel="orders" data-date-preset="last7">Last 7d</button>
+              <button type="button" class="filter-chip" data-date-panel="orders" data-date-preset="last30">Last 30d</button>
+            </div>
+          </div>
+          <div class="admin-filters" id="ordersFilters">
+            <input type="search" class="orders-input" id="ordersFilterSearch" placeholder="Search receipt / Razorpay id" />
+            <select class="orders-input" id="ordersFilterOrderStatus" aria-label="Order status">
+              <option value="">Any order status</option>
+              <option value="new">new</option>
+              <option value="processing">processing</option>
+              <option value="delivered">delivered</option>
+              <option value="cancelled">cancelled</option>
+            </select>
+            <select class="orders-input" id="ordersFilterAcquisition" aria-label="Acquisition">
+              <option value="">Any acquisition</option>
+              <option value="lead">Lead-attributed</option>
+              <option value="direct">Direct purchase</option>
+            </select>
+            <input type="datetime-local" class="orders-input" id="ordersFilterDateFrom" title="Paid from" />
+            <input type="datetime-local" class="orders-input" id="ordersFilterDateTo" title="Paid to" />
+            <button type="button" class="btn btn--small" id="ordersFilterApply">Apply filters</button>
+            <button type="button" class="btn btn--small btn--ghost" id="ordersFilterReset">Reset</button>
+          </div>
+        </div>
+        <p class="orders-msg" id="ordersMsg" hidden></p>
+        <div class="table-wrap" id="ordersTableWrap" hidden>
+          <table class="data-table data-table--dense" id="ordersTable">
+            <thead>
+              <tr>
+                <th>Created</th>
+                <th>Paid</th>
+                <th>Amount</th>
+                <th>Acquisition</th>
+                <th>Order / pay</th>
+                <th>Customer</th>
+                <th>UTM</th>
+                <th>Razorpay</th>
+                <th>Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination hidden" id="ordersPagination">
+          <button type="button" class="btn btn--small btn--ghost" id="ordersPagePrev">Prev</button>
+          <span class="pagination-info" id="ordersPageInfo"></span>
+          <button type="button" class="btn btn--small btn--ghost" id="ordersPageNext">Next</button>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="panel-customers" data-panel>
+        <div class="filter-card">
+          <div class="filter-card-head">
+            <span class="filter-card-title">Created date (quick)</span>
+            <div class="filter-chips" role="group" aria-label="Created date shortcuts">
+              <button type="button" class="filter-chip" data-date-panel="customers" data-date-preset="today">Today</button>
+              <button type="button" class="filter-chip" data-date-panel="customers" data-date-preset="yesterday">Yesterday</button>
+              <button type="button" class="filter-chip" data-date-panel="customers" data-date-preset="last3">Last 3d</button>
+              <button type="button" class="filter-chip" data-date-panel="customers" data-date-preset="last7">Last 7d</button>
+              <button type="button" class="filter-chip" data-date-panel="customers" data-date-preset="last30">Last 30d</button>
+            </div>
+          </div>
+          <div class="admin-filters" id="customersFilters">
+            <input type="search" class="orders-input" id="customersFilterSearch" placeholder="Search email, name, phone" />
+            <select class="orders-input" id="customersFilterPaying" aria-label="Paying filter">
+              <option value="">All customers</option>
+              <option value="1" selected>Paying only</option>
+              <option value="0">Non-paying only</option>
+            </select>
+            <input type="datetime-local" class="orders-input" id="customersFilterDateFrom" title="Created from" />
+            <input type="datetime-local" class="orders-input" id="customersFilterDateTo" title="Created to" />
+            <button type="button" class="btn btn--small" id="customersFilterApply">Apply</button>
+            <button type="button" class="btn btn--small btn--ghost" id="customersFilterReset">Reset</button>
+          </div>
+        </div>
+        <p class="orders-msg" id="customersMsg" hidden></p>
+        <div class="table-wrap" id="customersTableWrap" hidden>
+          <table class="data-table data-table--dense" id="customersTable">
+            <thead>
+              <tr>
+                <th>Created</th>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Paying</th>
+                <th>First paid</th>
+                <th>Total spent</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="customersTbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination hidden" id="customersPagination">
+          <button type="button" class="btn btn--small btn--ghost" id="customersPagePrev">Prev</button>
+          <span class="pagination-info" id="customersPageInfo"></span>
+          <button type="button" class="btn btn--small btn--ghost" id="customersPageNext">Next</button>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="panel-leads" data-panel>
+        <p class="panel-intro">Every funnel session — 10 per page, advanced filters, full profile on expand.</p>
+        <div class="filter-card">
+          <div class="filter-card-head">
+            <span class="filter-card-title">Date range (quick)</span>
+            <div class="filter-chips" role="group" aria-label="Lead date shortcuts">
+              <button type="button" class="filter-chip" data-date-panel="leads" data-date-preset="today">Today</button>
+              <button type="button" class="filter-chip" data-date-panel="leads" data-date-preset="yesterday">Yesterday</button>
+              <button type="button" class="filter-chip" data-date-panel="leads" data-date-preset="last3">Last 3d</button>
+              <button type="button" class="filter-chip" data-date-panel="leads" data-date-preset="last7">Last 7d</button>
+              <button type="button" class="filter-chip" data-date-panel="leads" data-date-preset="last30">Last 30d</button>
+            </div>
+          </div>
+          <div class="admin-filters admin-filters--wrap" id="leadsFilters">
+            <input type="search" class="orders-input" id="leadsFilterSearch" placeholder="Search email, session, phone, name" />
+            <input type="text" class="orders-input" id="leadsFilterUtmSource" placeholder="UTM source" />
+            <input type="text" class="orders-input" id="leadsFilterUtmMedium" placeholder="UTM medium" />
+            <input type="text" class="orders-input" id="leadsFilterUtmCampaign" placeholder="UTM campaign contains" />
+            <input type="text" class="orders-input" id="leadsFilterLeadStatus" placeholder="Lead status" />
+            <select class="orders-input" id="leadsFilterConverted" aria-label="Converted">
+              <option value="">Converted: any</option>
+              <option value="yes">Converted (has order)</option>
+              <option value="no">Not converted</option>
+            </select>
+            <select class="orders-input" id="leadsFilterDateField" aria-label="Date field">
+              <option value="last_seen">Date field: last seen</option>
+              <option value="first_seen">First seen</option>
+              <option value="created">Created</option>
+            </select>
+            <input type="datetime-local" class="orders-input" id="leadsFilterDateFrom" title="From" />
+            <input type="datetime-local" class="orders-input" id="leadsFilterDateTo" title="To" />
+            <button type="button" class="btn btn--small" id="leadsFilterApply">Apply</button>
+            <button type="button" class="btn btn--small btn--ghost" id="leadsFilterReset">Reset</button>
+          </div>
+        </div>
+        <p class="orders-msg" id="leadsMsg" hidden></p>
+        <div class="table-wrap table-wrap--wide" id="leadsTableWrap" hidden>
+          <table class="data-table data-table--dense" id="leadsTable">
+            <thead>
+              <tr>
+                <th>Last seen</th>
+                <th>Session</th>
+                <th>Email</th>
+                <th>Name</th>
+                <th>UTM source / medium</th>
+                <th>Campaign</th>
+                <th>Landing</th>
+                <th>Referrer</th>
+                <th>Status</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination hidden" id="leadsPagination">
+          <button type="button" class="btn btn--small btn--ghost" id="leadsPagePrev">Prev</button>
+          <span class="pagination-info" id="leadsPageInfo"></span>
+          <button type="button" class="btn btn--small btn--ghost" id="leadsPageNext">Next</button>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="panel-abandoned" data-panel>
+        <p class="panel-intro">Checkout funnel — 10 per page, filter by stage and time.</p>
+        <div class="filter-card">
+          <div class="filter-card-head">
+            <span class="filter-card-title">Last event (quick)</span>
+            <div class="filter-chips" role="group" aria-label="Last event shortcuts">
+              <button type="button" class="filter-chip" data-date-panel="abandoned" data-date-preset="today">Today</button>
+              <button type="button" class="filter-chip" data-date-panel="abandoned" data-date-preset="yesterday">Yesterday</button>
+              <button type="button" class="filter-chip" data-date-panel="abandoned" data-date-preset="last3">Last 3d</button>
+              <button type="button" class="filter-chip" data-date-panel="abandoned" data-date-preset="last7">Last 7d</button>
+              <button type="button" class="filter-chip" data-date-panel="abandoned" data-date-preset="last30">Last 30d</button>
+            </div>
+          </div>
+          <div class="admin-filters" id="abandonedFilters">
+            <input type="search" class="orders-input" id="abandonedFilterSearch" placeholder="Session / email / phone" />
+            <input type="text" class="orders-input" id="abandonedFilterStage" placeholder="Stage (e.g. form_submit)" />
+            <input type="text" class="orders-input" id="abandonedFilterUtmCampaign" placeholder="UTM campaign contains" />
+            <input type="datetime-local" class="orders-input" id="abandonedFilterDateFrom" title="Last event from" />
+            <input type="datetime-local" class="orders-input" id="abandonedFilterDateTo" title="Last event to" />
+            <button type="button" class="btn btn--small" id="abandonedFilterApply">Apply</button>
+            <button type="button" class="btn btn--small btn--ghost" id="abandonedFilterReset">Reset</button>
+          </div>
+        </div>
+        <p class="orders-msg" id="abandonedMsg" hidden></p>
+        <div class="table-wrap table-wrap--wide" id="abandonedTableWrap" hidden>
+          <table class="data-table data-table--dense" id="abandonedTable">
+            <thead>
+              <tr>
+                <th>Last event</th>
+                <th>Stage</th>
+                <th>Checkout session</th>
+                <th>Email</th>
+                <th>Razorpay order</th>
+                <th>UTM campaign</th>
+                <th>Abandoned at</th>
+                <th>Converted</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="abandonedTbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination hidden" id="abandonedPagination">
+          <button type="button" class="btn btn--small btn--ghost" id="abandonedPagePrev">Prev</button>
+          <span class="pagination-info" id="abandonedPageInfo"></span>
+          <button type="button" class="btn btn--small btn--ghost" id="abandonedPageNext">Next</button>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="panel-settings" data-panel>
+        <div class="admin-auth-bar" id="adminAuthBar">
+          <div class="admin-auth-inner">
+            <label class="admin-auth-label" for="adminSecretInput">Admin secret</label>
+            <input
+              type="password"
+              id="adminSecretInput"
+              class="orders-input admin-secret-field"
+              placeholder="Same as ADMIN_SECRET in server .env"
+              autocomplete="off"
+              aria-label="Admin secret"
+            />
+            <button type="button" class="btn" id="adminConnectBtn">Connect</button>
+            <button type="button" class="btn btn--ghost hidden" id="adminDisconnectBtn" aria-label="Sign out admin">
+              Disconnect
+            </button>
+            <span class="admin-auth-hint"
+              >Saved in this browser after a successful connect. Disconnect clears it. Data loads from Supabase via Node (service
+              role).</span
+            >
+          </div>
+        </div>
+        <div class="empty-state settings-card">
+          <h2>Environment</h2>
+          <p>Configure <code>.env</code> on the server: <code>SUPABASE_URL</code>, <code>SUPABASE_SERVICE_ROLE_KEY</code>, <code>RAZORPAY_*</code>, <code>ADMIN_SECRET</code>.</p>
+          <p class="settings-note">Supabase Auth for this panel can be added later; for now access is gated by <code>ADMIN_SECRET</code> on API routes.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="detail-modal hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="detail-modal-backdrop" id="detailModalBackdrop"></div>
+    <div class="detail-modal-panel">
+      <div class="detail-modal-head">
+        <h2 id="detailModalTitle">Record detail</h2>
+        <button type="button" class="detail-modal-close" id="detailModalClose" aria-label="Close">×</button>
+      </div>
+      <div class="detail-modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <script src="/admin/app.js" defer></script>
+</body>
+</html>

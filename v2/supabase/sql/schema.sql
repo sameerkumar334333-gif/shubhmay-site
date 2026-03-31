@@ -1,0 +1,14 @@
+-- =============================================================================
+-- Canonical migrations live in: ../migrations/*.sql
+-- Apply with Supabase CLI (recommended):
+--   cd v2
+--   npx supabase link --project-ref YOUR_PROJECT_REF
+--   npx supabase db push
+--
+-- Local stack:
+--   npx supabase start
+--   npx supabase db reset   -- applies migrations to local Postgres
+--
+-- All commerce tables are in schema **v2** only (not public).
+-- For hosted Supabase: Dashboard → Project Settings → API → Exposed schemas → add **v2**
+-- =============================================================================

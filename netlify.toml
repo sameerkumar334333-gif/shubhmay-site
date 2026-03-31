@@ -1,0 +1,19 @@
+# Netlify publishes static files from v2/public only.
+#
+# This project is Express (Node) + static HTML. Netlify does NOT run your Node
+# server: /api/*, Razorpay webhooks, checkout verify, and admin APIs need a
+# Node host (Render, Railway, Fly.io, VPS + PM2, etc.). Point that service at
+# repo v2 with `npm install` and `npm start`, set env vars from v2/.env.example.
+#
+# Deploy workflow that works:
+#   1) Netlify → site from this repo (static pages, forms that call APIs must use
+#      your API’s public URL — same-origin /api only works if you proxy).
+#   2) Render/Railway → Web Service: root v2, start `npm start`, PORT from host.
+
+[build]
+  base = "v2"
+  publish = "public"
+  command = "echo Static site — no build"
+
+[build.environment]
+  NODE_VERSION = "20"

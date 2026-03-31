@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Maps JS Key Test</title>
+    <meta charset="utf-8" />
+  </head>
+  <body>
+    <input id="place" style="width:300px" placeholder="Type a city" />
+    <script>
+      function initTest() {
+        console.log('Maps loaded OK');
+        if (!window.google || !google.maps || !google.maps.places) {
+          console.error('Places library not loaded');
+          return;
+        }
+        var ac = new google.maps.places.Autocomplete(
+          document.getElementById('place'),
+          { types: ['(cities)'] }
+        );
+      }
+      window.initTest = initTest;
+    </script>
+    <script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAdNYPVeX7-6FohfYah8CSLZBqVsJgMCUo&libraries=places&callback=initTest"
+    async
+    defer
+  ></script>
+  </body>
+</html>
