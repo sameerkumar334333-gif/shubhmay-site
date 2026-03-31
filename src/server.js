@@ -240,17 +240,12 @@ function sendAdmin(_req, res) {
   res.sendFile(path.join(publicDir, 'admin', 'index.html'));
 }
 
-function sendLegacyConsultancy(_req, res) {
-  // Serve the original root page exactly as-is for matching UI/UX.
-  res.sendFile(path.join(__dirname, '..', '..', 'consultancy.html'));
-}
-
 app.get('/freevedictools.html', (_req, res) => res.redirect(301, '/freevedictools'));
 
 app.get('/admin', sendAdmin);
 app.get('/admin/', sendAdmin);
-app.get('/products/consultancy', sendLegacyConsultancy);
-app.get('/products/consultancy/', sendLegacyConsultancy);
+app.get('/products/consultancy', sendHtml('consultancy.html'));
+app.get('/products/consultancy/', sendHtml('consultancy.html'));
 
 const cleanPaths = [
   ['/lp/kundli', 'lp/kundli.html'],

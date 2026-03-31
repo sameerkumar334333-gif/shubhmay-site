@@ -2,7 +2,7 @@
   "name": "shubhmay-site-v2",
   "version": "2.0.0",
   "private": true,
-  "description": "ShubhMay marketing site + API (Node) for VPS deploy",
+  "description": "ShubhMay — Express + static HTML, Supabase v2 schema, Razorpay",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
